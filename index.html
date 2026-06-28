@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday, Pinky! 🎉</title>
+  <link rel="stylesheet" href="style.css" />
+  
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- FLOATING CONFETTI -->
+  <div class="confetti-wrapper" id="confetti"></div>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-anim"></div>
+    <div class="hero-content">
+      <p class="eyebrow">✨ A special day just for you</p>
+      <h1 class="hero-title">Happy Birthday <br><span class="name-highlight">Pinky <br> From your Kiddo!!</span></h1>
+      <p class="hero-sub">Wishing you a day as warm, bright, and delicious as you are 🎂</p>
+      <button class="scroll-btn" onclick="scrollToNext()">Open your surprises ↓</button>
+    </div>
+    <div class="petal-rain" id="petalRain"></div>
+  </section>
+
+  <!-- CARD SECTION -->
+  <section class="section cards-section" id="wishes">
+    <h2 class="section-title">A few words for you 💌</h2>
+    <div class="cards-grid">
+      <div class="card card--pink flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-front">
+          <span class="card-icon">🌸</span>
+          <p>Tap to reveal</p>
+        </div>
+        <div class="flip-back">
+          <p>"You bring brightness wherever you go, Pinky. The world's a happier place with you in it."</p>
+        </div>
+      </div>
+      <div class="card card--gold flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-front">
+          <span class="card-icon">🎬</span>
+          <p>Tap to reveal</p>
+        </div>
+        <div class="flip-back">
+          <p>"May your life be as dramatic, emotional, and beautiful as your favourite K-drama — with the perfect ending."</p>
+        </div>
+      </div>
+      <div class="card card--green flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-front">
+          <span class="card-icon">🍜</span>
+          <p>Tap to reveal</p>
+        </div>
+        <div class="flip-back">
+          <p>"Here's to unlimited food adventures, endless dramas, and a birthday as flavorful as pani puri!"</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOD SECTION -->
+  <section class="section food-section" id="food">
+    <h2 class="section-title">Pinky's Food Universe 🍽️</h2>
+    <p class="section-sub">Because the way to your heart is through great food</p>
+    <div class="food-scroll">
+      <div class="food-item active" data-idx="0">
+        <div class="food-emoji">🥙</div>
+        <h3>Pani Puri</h3>
+        <p>Your all-time favourite! That perfect crunch followed by the tangy, spicy burst — just like you, unforgettable.</p>
+      </div>
+      <div class="food-item" data-idx="1">
+        <div class="food-emoji">🍜</div>
+        <h3>Mohinga</h3>
+        <p>A taste of home — Burma's soul in a bowl. Comforting, rich, and full of warmth. Just like you!</p>
+      </div>
+      <div class="food-item" data-idx="2">
+        <div class="food-emoji">🍱</div>
+        <h3>K-Drama Ramyeon</h3>
+        <p>Late night dramas need late night noodles. You know the vibe — spicy, steamy, and absolutely worth it.</p>
+      </div>
+      <div class="food-item" data-idx="3">
+        <div class="food-emoji">🧋</div>
+        <h3>Bubble Tea</h3>
+        <p>Sweet, fun, and full of surprises — a drink that matches your personality perfectly.</p>
+      </div>
+    </div>
+    <div class="food-dots" id="foodDots">
+      <span class="dot active" onclick="goToFood(0)"></span>
+      <span class="dot" onclick="goToFood(1)"></span>
+      <span class="dot" onclick="goToFood(2)"></span>
+      <span class="dot" onclick="goToFood(3)"></span>
+    </div>
+    <div class="food-nav">
+      <button onclick="changeFood(-1)">←</button>
+      <button onclick="changeFood(1)">→</button>
+    </div>
+  </section>
+
+  <!-- DRAMA SECTION -->
+  <section class="section drama-section" id="drama">
+    <h2 class="section-title">Your Drama World 🎭</h2>
+    <p class="section-sub">Pick your mood tonight</p>
+    <div class="drama-grid">
+      <div class="drama-card" onclick="pickMood(this, '🥹 Emotional night with tissues ready — very Pinky energy.')">
+        <span>😭</span>
+        <p>Cry-fest K-Drama</p>
+      </div>
+      <div class="drama-card" onclick="pickMood(this, '💓 Romance mode activated! Someone\'s catching feelings~')">
+        <span>💕</span>
+        <p>Romance Special</p>
+      </div>
+      <div class="drama-card" onclick="pickMood(this, '🕵️ Detective mode: on. Sharp, smart, totally you.')">
+        <span>🕵️</span>
+        <p>Chinese Suspense</p>
+      </div>
+      <div class="drama-card" onclick="pickMood(this, '🍜 Watch + eat combo. The ultimate evening plan.')">
+        <span>🍜</span>
+        <p>Food + Drama Combo</p>
+      </div>
+    </div>
+    <div class="mood-result" id="moodResult"></div>
+  </section>
+
+  <!-- BIRTHDAY CAKE SECTION -->
+  <section class="section cake-section" id="cake">
+    <h2 class="section-title">Make a Wish! 🎂</h2>
+    <p class="section-sub">Blow out the candles — click them one by one!</p>
+    <div class="cake-wrapper">
+      <div class="cake">
+        <div class="cake-top">
+          <div class="candles" id="candleRow">
+            <div class="candle" onclick="blowCandle(this)"><div class="flame"></div></div>
+            <div class="candle" onclick="blowCandle(this)"><div class="flame"></div></div>
+            <div class="candle" onclick="blowCandle(this)"><div class="flame"></div></div>
+            <div class="candle" onclick="blowCandle(this)"><div class="flame"></div></div>
+            <div class="candle" onclick="blowCandle(this)"><div class="flame"></div></div>
+          </div>
+        </div>
+        <div class="cake-body layer1">
+          <span>Happy Birthday Pinky!</span>
+        </div>
+        <div class="cake-body layer2"></div>
+        <div class="cake-plate"></div>
+      </div>
+    </div>
+    <p class="wish-msg" id="wishMsg"></p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>Made with 💗 just for you, Hnin Ou Shwe Wah</p>
+    <p class="footer-sub">Hope today is as wonderful as you deserve 🌸</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
